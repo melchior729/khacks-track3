@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1822">
+  <title>Procedure Compass · Avonbrook</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Procedure library">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><div><strong>AVONBROOK</strong><small>PRECISION WORKS</small></div></div>
+      <div class="sidebar-heading">QUALITY WORKSPACE <span>HACKATHON DEMO</span></div>
+      <button id="new-chat" class="new-chat" type="button"><span aria-hidden="true">＋</span> New conversation</button>
+      <div class="library-head"><span>PROCEDURE LIBRARY</span><span id="doc-count">—</span></div>
+      <div id="document-list" class="document-list" aria-live="polite"><p class="library-empty">Loading indexed procedures…</p></div>
+      <div class="sidebar-foot"><span class="foot-dot"></span> Source files stay outside this demo repository.</div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title"><span class="eyebrow">TRACK B / AUDIT-READY, FASTER</span><strong>Procedure Compass</strong></div>
+        <div class="topbar-right"><button id="audit-launch" class="audit-launch" type="button">Compare a revision</button><span id="service-status" class="status-pill">Checking index…</span><span class="avatar" aria-label="Avonbrook demo">A</span></div>
+      </header>
+      <div id="banner" class="banner" hidden></div>
+      <div id="conversation" class="conversation" aria-live="polite">
+        <section id="welcome" class="welcome">
+          <div class="hero-symbol" aria-hidden="true">✳</div>
+          <div class="eyebrow accent">A CLEARER WAY THROUGH QUALITY</div>
+          <h1>Ask the procedures.<br><em>See the evidence.</em></h1>
+          <p>Search Avonbrook's released quality procedures and get a source-grounded answer. People make the final calls.</p>
+          <div class="prompt-grid" aria-label="Suggested questions">
+            <button type="button" class="prompt" data-question="How are suppliers evaluated before purchasing?"><span>PURCHASING</span><strong>How are suppliers evaluated before purchasing?</strong><b aria-hidden="true">↗</b></button>
+            <button type="button" class="prompt" data-question="Who attaches the red HOLD tag and who opens an NCR for suspect parts under QP-04?"><span>NONCONFORMITY</span><strong>Who attaches the red HOLD tag and opens an NCR under QP-04?</strong><b aria-hidden="true">↗</b></button>
+            <button type="button" class="prompt" data-question="What must happen before a finished job is released for shipment?"><span>FINAL RELEASE</span><strong>What must happen before a finished job is released?</strong><b aria-hidden="true">↗</b></button>
+          </div>
+          <button id="audit-promo" class="next-feature" type="button"><span class="next-icon">◇</span><span class="next-copy"><strong>Try revision audit</strong><span>Run a demo or upload a candidate Word file.</span></span><span class="next-tag">OPEN TOOL →</span></button>
+        </section>
+        <section id="audit-panel" class="audit-panel" hidden>
+          <button id="audit-back" class="back-button" type="button">← Back to chat</button>
+          <div class="eyebrow accent">CANDIDATE REVISION / HUMAN REVIEW REQUIRED</div>
+          <h2>See what changed.<br><em>Keep the decision human.</em></h2>
+          <p>Compare a draft with the released procedure and check the document IDs and revisions it cites.</p>
+          <div id="audit-example" class="audit-example" hidden>
+            <div><strong>New revision · QP-04 Nonconformity and Corrective Action</strong><span>Compare a sample Rev B draft with released Rev A.</span></div>
+            <button type="button" data-audit-demo="revision">Run new revision demo <span aria-hidden="true">→</span></button>
+          </div>
+          <div id="audit-new-document" class="audit-example" hidden>
+            <div><strong>New document · QP-01 Control of Documented Information</strong><span>Check references in the supplied draft v0.2 for its first release.</span></div>
+            <button type="button" data-audit-demo="new-document">Run new document demo <span aria-hidden="true">→</span></button>
+          </div>
+          <form id="audit-form" class="audit-form">
+            <label id="drop-zone" class="drop-zone" for="audit-file"><span class="drop-icon">⇧</span><strong id="drop-title">Choose or drop a QP .docx file</strong><small id="audit-upload-limit">10 MB maximum</small></label>
+            <input id="audit-file" type="file" accept=".docx">
+            <button id="audit-submit" type="submit">Check candidate <span>→</span></button>
+          </form>
+          <div id="audit-result" class="audit-result" aria-live="polite"></div>
+        </section>
+        <div id="messages" class="messages"></div>
+      </div>
+      <div id="composer-wrap" class="composer-wrap">
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="question">Ask a procedure question</label>
+          <textarea id="question" rows="2" maxlength="2000" placeholder="Ask about a procedure, responsibility, or required step…" required></textarea>
+          <button id="send" type="submit" aria-label="Send question"><span aria-hidden="true">↑</span></button>
+        </form>
+        <div class="composer-note"><span>Enter to send · Shift+Enter for a new line</span><span>Answers are not certification decisions.</span></div>
+      </div>
+    </main>
+  </div>
+  <dialog id="source-dialog" class="source-dialog" aria-labelledby="source-dialog-title">
+    <div class="source-dialog-header">
+      <p id="source-dialog-revision" class="eyebrow accent"></p>
+      <form method="dialog"><button class="source-close" type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
+    </div>
+    <h2 id="source-dialog-title"></h2>
+    <p id="source-dialog-file" class="source-dialog-file"></p>
+    <h3 id="source-dialog-section"></h3>
+    <p id="source-dialog-passage" class="source-dialog-passage"></p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+.vercel
+.venv
+data
+uploads
+__pycache__
+*.pyc
